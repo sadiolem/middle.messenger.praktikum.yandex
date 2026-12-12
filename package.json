@@ -2,7 +2,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && tsc --noEmit",
     "start": "npm run build && vite preview",
     "format": "prettier --check .",
     "format:fix": "prettier --write .",
