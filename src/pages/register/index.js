@@ -1,4 +1,4 @@
-import template from './register.hbs?raw';
+import template from "./register.hbs?raw";
 
 export const RegisterPage = {
     template,

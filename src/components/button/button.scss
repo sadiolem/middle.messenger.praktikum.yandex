@@ -12,7 +12,9 @@
   color: var(--contrast-text-color);
   background-color: var(--primary-color);
   cursor: pointer;
-  transition: background-color var(--default-transition), color var(--default-transition);
+  transition:
+    background-color var(--default-transition),
+    color var(--default-transition);
 
   &:hover {
     background-color: var(--primary-hover-color);
