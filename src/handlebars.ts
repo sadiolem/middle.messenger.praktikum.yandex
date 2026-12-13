@@ -17,24 +17,24 @@ import authLayout from "./layouts/auth-layout.hbs?raw";
 import profileLayout from "./layouts/profile-layout.hbs?raw";
 
 const partials = {
-    avatar: avatar,
-    button: button,
-    "chat-item": chatItem,
-    "chat-sidebar": chatSidebar,
-    conversation: conversation,
-    "form-field": formField,
-    input: input,
-    link: link,
-    message: message,
-    modal: modal,
-    "profile-field": profileField,
-    title: title,
-    "auth-layout": authLayout,
-    "profile-layout": profileLayout,
+  avatar: avatar,
+  button: button,
+  "chat-item": chatItem,
+  "chat-sidebar": chatSidebar,
+  conversation: conversation,
+  "form-field": formField,
+  input: input,
+  link: link,
+  message: message,
+  modal: modal,
+  "profile-field": profileField,
+  title: title,
+  "auth-layout": authLayout,
+  "profile-layout": profileLayout,
 };
 
 Object.entries(partials).forEach(([name, template]) => {
-    Handlebars.registerPartial(name, template);
+  Handlebars.registerPartial(name, template);
 });
 
 export { Handlebars };
