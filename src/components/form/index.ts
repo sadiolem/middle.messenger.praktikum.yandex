@@ -41,8 +41,12 @@ export abstract class Form<
   private handleSubmit(e: Event) {
     e.preventDefault();
 
-    console.log("Form data:", this.getFormValues());
+    const isValid = this.validateForm();
 
-    this.validateForm();
+    if (isValid) {
+      this.submitForm();
+    }
   }
+
+  protected abstract submitForm(): void;
 }

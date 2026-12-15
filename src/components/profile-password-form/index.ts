@@ -1,5 +1,6 @@
 import { Form } from "@/components/form";
 import template from "./profile-password-form.hbs?raw";
+import { userController } from "@/controllers/userController";
 
 export class ProfilePasswordForm extends Form {
   static componentName = "ProfilePasswordForm";
@@ -15,5 +16,9 @@ export class ProfilePasswordForm extends Form {
     }
 
     return isValid;
+  }
+
+  protected submitForm() {
+    userController.changePassword(this.getFormValues());
   }
 }
