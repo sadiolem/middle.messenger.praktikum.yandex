@@ -1,4 +1,5 @@
 import { registerComponent } from "@/core/registerComponent";
+
 import { Button } from "@/components/button";
 import { Input } from "@/components/input";
 import { FormField } from "@/components/form-field";
@@ -16,13 +17,13 @@ export function registerComponents() {
   registerComponent(Button);
   registerComponent(Input);
   registerComponent(FormField);
+  registerComponent(ProfileField);
+  registerComponent(Message);
+  registerComponent(MessageField);
   registerComponent(LoginForm);
   registerComponent(RegisterForm);
   registerComponent(ProfileEditForm);
   registerComponent(ProfilePasswordForm);
   registerComponent(AvatarForm);
   registerComponent(MessageForm);
-  registerComponent(ProfileField);
-  registerComponent(Message);
-  registerComponent(MessageField);
 }

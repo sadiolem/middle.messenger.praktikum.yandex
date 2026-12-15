@@ -1,5 +1,6 @@
 import { Form } from "@/components/form";
 import template from "./register-form.hbs?raw";
+import { authController } from "@/controllers/authController";
 
 export class RegisterForm extends Form {
   static componentName = "RegisterForm";
@@ -15,5 +16,9 @@ export class RegisterForm extends Form {
     }
 
     return isValid;
+  }
+
+  protected submitForm() {
+    authController.register(this.getFormValues());
   }
 }
