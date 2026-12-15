@@ -2,15 +2,13 @@ import { Block } from "@/core/block";
 import type { BlockOwnProps } from "@/core/block";
 import { chats } from "@/mocks/chats";
 import { messages } from "@/mocks/messages";
+import type { Chat, ChatMessage } from "@/models/chat";
 import template from "./chats.hbs?raw";
 
-// TODO: заменить на доменные типы чата и сообщения
-type ChatPreview = (typeof chats)[number];
-
 interface ChatsPageProps extends BlockOwnProps {
-  chats: Array<ChatPreview & { active?: boolean }>;
-  chat?: ChatPreview;
-  messages?: typeof messages;
+  chats: Array<Chat & { active?: boolean }>;
+  chat?: Chat;
+  messages?: ChatMessage[];
 }
 
 class ChatsPage extends Block<ChatsPageProps> {

@@ -1,4 +1,6 @@
-export const chats = [
+import type { Chat } from "@/models/chat";
+
+export const chats: Chat[] = [
   {
     id: 1,
     title: "Андрей",
