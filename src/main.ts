@@ -14,4 +14,8 @@ registerPartials();
 registerComponents();
 
 const page = routes[window.location.pathname] ?? routes["/404"];
-root.replaceChildren(page.getElement()!);
+const pageElement = page.getElement?.() ?? null;
+
+if (pageElement) {
+  root.appendChild(pageElement);
+}
