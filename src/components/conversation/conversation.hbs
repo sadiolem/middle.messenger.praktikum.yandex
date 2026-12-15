@@ -4,7 +4,7 @@
             {{> avatar src=chat.avatar}}
         </div>
         {{> title level=2 text=chat.title}}
-        {{> button icon="more_vert" variant="icon" ariaLabel="Меню чата"}}
+        {{{Button icon="more_vert" variant="icon" ariaLabel="Меню чата"}}}
     </header>
 
     <div class="conversation__messages">
@@ -12,15 +12,11 @@
         <ul class="conversation__list">
             {{#each messages}}
                 <li class="conversation__item{{#if is_own}} conversation__item_own{{/if}}">
-                    {{> message}}
+                    {{{Message message=this}}}
                 </li>
             {{/each}}
         </ul>
     </div>
 
-    <form class="conversation__form">
-        {{> button icon="attach_file" variant="icon" ariaLabel="Прикрепить файл"}}
-        {{> input name="message" variant="filled" placeholder="Сообщение" ariaLabel="Сообщение"}}
-        {{> button icon="arrow_forward" variant="round" type="submit" ariaLabel="Отправить"}}
-    </form>
+    {{{MessageForm}}}
 </section>

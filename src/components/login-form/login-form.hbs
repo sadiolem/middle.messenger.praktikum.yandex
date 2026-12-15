@@ -1,0 +1,10 @@
+<form class="auth-layout__form" novalidate>
+    <div class="auth-layout__fields">
+        {{{FormField label="Логин" name="login" required=true}}}
+        {{{FormField label="Пароль" name="password" type="password" required=true}}}
+    </div>
+    <div class="auth-layout__actions">
+        {{{Button text="Войти" type="submit"}}}
+        {{> link href="/sign-up" text="Нет аккаунта?"}}
+    </div>
+</form>

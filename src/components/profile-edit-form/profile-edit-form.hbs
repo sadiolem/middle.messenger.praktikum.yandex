@@ -1,0 +1,13 @@
+<form class="profile" novalidate>
+    <div class="profile__section">
+        {{{ProfileField label="Почта" name="email" type="email" value=user.email required=true}}}
+        {{{ProfileField label="Логин" name="login" value=user.login required=true}}}
+        {{{ProfileField label="Имя" name="first_name" value=user.first_name required=true}}}
+        {{{ProfileField label="Фамилия" name="second_name" value=user.second_name required=true}}}
+        {{{ProfileField label="Имя в чате" name="display_name" value=user.display_name}}}
+        {{{ProfileField label="Телефон" name="phone" type="tel" value=user.phone required=true}}}
+    </div>
+    <div class="profile__button-wrapper">
+        {{{Button text="Сохранить" type="submit"}}}
+    </div>
+</form>

@@ -1,21 +1,23 @@
 import Handlebars from "handlebars";
 import type { HelperOptions } from "handlebars";
-import type { Block } from "@/core/block";
+import type { Block, BlockOwnProps } from "@/core/block";
 
 let uniqueId = 0;
 
-interface ComponentConstructor {
+interface ComponentConstructor<Props extends BlockOwnProps> {
   componentName: string;
-  new (props: Record<string, unknown>): Block;
+  new (props: Props): Block<Props>;
 }
 
-export function registerComponent(Component: ComponentConstructor) {
+export function registerComponent<Props extends BlockOwnProps>(
+  Component: ComponentConstructor<Props>,
+) {
   const dataAttribute = `data-component-hbs-id="${++uniqueId}"`;
 
   Handlebars.registerHelper(
     Component.componentName,
     function (this: unknown, { hash, data }: HelperOptions) {
-      const component = new Component(hash);
+      const component = new Component(hash as Props);
 
       if ("ref" in hash) {
         (data.root.__refs = data.root.__refs || {})[hash.ref] =

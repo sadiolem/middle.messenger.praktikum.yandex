@@ -50,9 +50,9 @@ export abstract class Block<Props extends BlockOwnProps = BlockOwnProps> {
     }
   }
 
-  protected componentDidMount() { }
+  protected componentDidMount() {}
 
-  protected componentWillUnmount() { }
+  protected componentWillUnmount() {}
 
   protected componentDidUpdate(oldProps: Props, newProps: Props) {
     // true если пропсы изменились, иначе false
