@@ -1,8 +1,7 @@
 import { Block } from "@/core/block";
-import type { BlockOwnProps } from "@/core/block";
 import template from "./login.hbs?raw";
 
-class LoginPage extends Block<BlockOwnProps> {
+class LoginPage extends Block {
   protected template = template;
 }
 

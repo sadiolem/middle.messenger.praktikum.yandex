@@ -1,6 +1,6 @@
 import type { Chat } from "@/models/chat";
 
-export const chats: Chat[] = [
+export const mockChats: Chat[] = [
   {
     id: 1,
     title: "Андрей",

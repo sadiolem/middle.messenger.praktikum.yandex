@@ -3,7 +3,7 @@ import type { BlockOwnProps } from "@/core/block";
 import template from "./button.hbs?raw";
 
 interface ButtonProps extends BlockOwnProps {
-  variant?: string;
+  variant?: "text" | "icon" | "round";
   danger?: boolean;
   ariaLabel?: string;
   icon?: string;

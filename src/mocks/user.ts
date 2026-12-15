@@ -1,6 +1,6 @@
 import type { User } from "@/models/user";
 
-export const user: User = {
+export const mockUser: User = {
   id: 1,
   email: "pochta@yandex.ru",
   login: "ivanivanov",

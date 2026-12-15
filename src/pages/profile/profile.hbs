@@ -4,12 +4,12 @@
             {{> title level=1 text=user.display_name}}
         </div>
         <div class="profile__section">
-            {{> profile-field-view label="Почта" value=user.email}}
-            {{> profile-field-view label="Логин" value=user.login}}
-            {{> profile-field-view label="Имя" value=user.first_name}}
-            {{> profile-field-view label="Фамилия" value=user.second_name}}
-            {{> profile-field-view label="Имя в чате" value=user.display_name}}
-            {{> profile-field-view label="Телефон" value=user.phone}}
+            {{> profile-field-readonly label="Почта" value=user.email}}
+            {{> profile-field-readonly label="Логин" value=user.login}}
+            {{> profile-field-readonly label="Имя" value=user.first_name}}
+            {{> profile-field-readonly label="Фамилия" value=user.second_name}}
+            {{> profile-field-readonly label="Имя в чате" value=user.display_name}}
+            {{> profile-field-readonly label="Телефон" value=user.phone}}
         </div>
         <ul class="profile__section profile__actions">
             <li>{{> link href="/settings/edit" text="Изменить данные"}}</li>

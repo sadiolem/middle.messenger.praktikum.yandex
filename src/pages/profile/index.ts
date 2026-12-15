@@ -1,6 +1,6 @@
 import { Block } from "@/core/block";
 import type { BlockOwnProps } from "@/core/block";
-import { user } from "@/mocks/user";
+import { mockUser } from "@/mocks/user";
 import type { User } from "@/models/user";
 import profileTemplate from "./profile.hbs?raw";
 import profileEditTemplate from "./profile-edit.hbs?raw";
@@ -23,13 +23,13 @@ class ProfilePasswordPage extends Block<ProfilePageProps> {
   protected template = profilePasswordTemplate;
 }
 
-export const profilePage = new ProfilePage({ user });
+export const profilePage = new ProfilePage({ user: mockUser });
 
 export const profileAvatarPage = new ProfilePage({
-  user,
+  user: mockUser,
   isAvatarModalOpen: true,
 });
 
-export const profileEditPage = new ProfileEditPage({ user });
+export const profileEditPage = new ProfileEditPage({ user: mockUser });
 
-export const profilePasswordPage = new ProfilePasswordPage({ user });
+export const profilePasswordPage = new ProfilePasswordPage({ user: mockUser });

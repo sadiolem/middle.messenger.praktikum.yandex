@@ -1,7 +1,7 @@
 import cameraImage from "@/assets/images/mock_camera.webp";
 import type { ChatMessage } from "@/models/chat";
 
-export const messages: ChatMessage[] = [
+export const mockMessages: ChatMessage[] = [
   {
     id: 1,
     type: "text",

@@ -1,12 +1,13 @@
 import { Block } from "@/core/block";
 import type { BlockOwnProps } from "@/core/block";
+import type { InputType } from "@/components/input";
 import template from "./form-field.hbs?raw";
-import { validate, validateRequired } from "@/utils/validation";
+import { getFieldFormatError } from "@/utils/validation";
 
 interface FormFieldProps extends BlockOwnProps {
   name: string;
   label: string;
-  type?: "text" | "password" | "email" | "search" | "tel";
+  type?: InputType;
   value?: string;
   error?: string;
   required?: boolean;
@@ -20,23 +21,27 @@ export class FormField extends Block<FormFieldProps> {
   constructor(props: FormFieldProps) {
     super({
       ...props,
-      onBlur: () => this.validate(),
+      onBlur: () => this.validateField(),
     });
   }
 
-  public validate(): boolean {
+  public getFieldName(): string {
+    return this.props.name;
+  }
+
+  public validateField(): boolean {
     const value = this.getElement()?.querySelector("input")?.value ?? "";
-    const error = this.getError(value);
+    const error = this.getFieldError(value);
     this.setProps({ value, error });
 
     return error === "";
   }
 
-  private getError(value: string): string {
-    const requiredError = validateRequired(value);
-    if (requiredError) {
-      return this.props.required ? requiredError : "";
+  private getFieldError(value: string): string {
+    if (!value.trim() && this.props.required) {
+      return "Обязательное поле";
     }
-    return validate(this.props.name, value);
+
+    return getFieldFormatError(this.props.name, value);
   }
 }

@@ -1,5 +1,5 @@
-export function validate(name: string, value: string): string {
-  switch (name) {
+export function getFieldFormatError(fieldName: string, value: string): string {
+  switch (fieldName) {
     case "login":
       if (!/^.{3,20}$/.test(value)) {
         return "От 3 до 20 символов";
@@ -58,8 +58,4 @@ export function validate(name: string, value: string): string {
       return "";
   }
   return "";
-}
-
-export function validateRequired(value: string): string {
-  return value.trim() ? "" : "Обязательное поле";
 }

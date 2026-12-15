@@ -1,7 +1,7 @@
 import { Block } from "@/core/block";
 import type { BlockOwnProps } from "@/core/block";
-import { chats } from "@/mocks/chats";
-import { messages } from "@/mocks/messages";
+import { mockChats } from "@/mocks/chats";
+import { mockMessages } from "@/mocks/messages";
 import type { Chat, ChatMessage } from "@/models/chat";
 import template from "./chats.hbs?raw";
 
@@ -17,13 +17,13 @@ class ChatsPage extends Block<ChatsPageProps> {
 
 const activeChatId = 4;
 
-export const chatsPage = new ChatsPage({ chats });
+export const chatsPage = new ChatsPage({ chats: mockChats });
 
 export const chatPage = new ChatsPage({
-  chats: chats.map((chat) => ({
+  chats: mockChats.map((chat) => ({
     ...chat,
     active: chat.id === activeChatId,
   })),
-  chat: chats.find((chat) => chat.id === activeChatId),
-  messages,
+  chat: mockChats.find((chat) => chat.id === activeChatId),
+  messages: mockMessages,
 });
