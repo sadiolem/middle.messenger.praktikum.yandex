@@ -1,7 +1,8 @@
-import { Handlebars } from "./handlebars";
-import { pages } from "./pages";
+import { registerPartials } from "@/plugins/handlebars";
+import { routes } from "./routes";
+import { registerComponents } from "@/components";
 import "material-symbols/rounded.css";
-import "./styles/main.scss";
+import "@/styles/main.scss";
 
 const root = document.getElementById("app");
 
@@ -9,9 +10,8 @@ if (!root) {
   throw new Error("Root (#app) element is missing");
 }
 
-const currentPath = window.location.pathname;
-const currentPage = pages[currentPath] ?? pages["/404"];
-const compiledTemplate = Handlebars.compile(currentPage.template)(
-  currentPage.context,
-);
-root.innerHTML = compiledTemplate;
+registerPartials();
+registerComponents();
+
+const page = routes[window.location.pathname] ?? routes["/404"];
+root.replaceChildren(page.getElement()!);

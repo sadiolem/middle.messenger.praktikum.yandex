@@ -1,4 +1,4 @@
-import cameraImage from "../assets/images/mock_camera.webp";
+import cameraImage from "@/assets/images/mock_camera.webp";
 
 export const messages = [
   {

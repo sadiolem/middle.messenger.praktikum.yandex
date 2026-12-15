@@ -1,7 +1,9 @@
-import type { Page } from "../types";
+import { Block } from "@/core/block";
+import type { BlockOwnProps } from "@/core/block";
 import template from "./login.hbs?raw";
 
-export const LoginPage: Page = {
-  template,
-  context: {},
-};
+class LoginPage extends Block<BlockOwnProps> {
+  protected template = template;
+}
+
+export const loginPage = new LoginPage();

@@ -1,22 +1,22 @@
 @use "variables";
 @use "page-nav";
-@use "../components/avatar/avatar";
-@use "../components/button/button";
-@use "../components/chat-item/chat-item";
-@use "../components/chat-sidebar/chat-sidebar";
-@use "../components/conversation/conversation";
-@use "../components/form-field/form-field";
-@use "../components/input/input";
-@use "../components/link/link";
-@use "../components/message/message";
-@use "../components/modal/modal";
-@use "../components/profile-field/profile-field";
-@use "../components/title/title";
-@use "../layouts/auth-layout";
-@use "../layouts/profile-layout";
-@use "../pages/chats/chats";
-@use "../pages/error/error";
-@use "../pages/profile/profile";
+@use "@/components/avatar/avatar";
+@use "@/components/button/button";
+@use "@/components/chat-item/chat-item";
+@use "@/components/chat-sidebar/chat-sidebar";
+@use "@/components/conversation/conversation";
+@use "@/components/form-field/form-field";
+@use "@/components/input/input";
+@use "@/components/link/link";
+@use "@/components/message/message";
+@use "@/components/modal/modal";
+@use "@/components/profile-field/profile-field";
+@use "@/components/title/title";
+@use "@/layouts/auth-layout";
+@use "@/layouts/profile-layout";
+@use "@/pages/chats/chats";
+@use "@/pages/error/error";
+@use "@/pages/profile/profile";
 
 *,
 *::before,
