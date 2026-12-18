@@ -12,6 +12,11 @@ type EventListType = Partial<
   Record<keyof HTMLElementEventMap, (e: Event) => void>
 >;
 
+const compiledTemplateCache = new Map<
+  string,
+  HandlebarsTemplateDelegate<unknown>
+>();
+
 export abstract class Block<Props extends BlockOwnProps = BlockOwnProps> {
   protected props = {} as Props;
 
@@ -113,7 +118,14 @@ export abstract class Block<Props extends BlockOwnProps = BlockOwnProps> {
   }
 
   private compile(): Element | null {
-    const html = Handlebars.compile(this.template)(this.props);
+    let compileFunction = compiledTemplateCache.get(this.template);
+
+    if (!compileFunction) {
+      compileFunction = Handlebars.compile(this.template);
+      compiledTemplateCache.set(this.template, compileFunction);
+    }
+
+    const html = compileFunction(this.props);
     const templateElement = document.createElement("template");
     templateElement.innerHTML = html;
     const fragment = templateElement.content;
