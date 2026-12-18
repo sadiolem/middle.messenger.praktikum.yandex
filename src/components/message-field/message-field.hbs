@@ -1,0 +1,6 @@
+<div class="message-field">
+    {{{Input name=name value=value variant="filled" placeholder=label ariaLabel=label onBlur=onBlur}}}
+    {{#if error}}
+        <p class="message-field__error">{{error}}</p>
+    {{/if}}
+</div>

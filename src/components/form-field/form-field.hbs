@@ -1,6 +1,6 @@
 <div class="form-field{{#if error}} form-field_invalid{{/if}}">
     <label class="form-field__label" for="{{name}}">{{label}}</label>
-    {{> input name=name type=type value=value}}
+    {{{Input name=name type=type value=value onBlur=onBlur}}}
     {{#if error}}
         <p class="form-field__error">{{error}}</p>
     {{/if}}

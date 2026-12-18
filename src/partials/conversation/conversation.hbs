@@ -1,0 +1,22 @@
+<section class="conversation">
+    <header class="conversation__header">
+        <div class="conversation__avatar-wrapper">
+            {{> avatar src=chat.avatar}}
+        </div>
+        {{> title level=2 text=chat.title}}
+        {{{Button icon="more_vert" variant="icon" ariaLabel="Меню чата"}}}
+    </header>
+
+    <div class="conversation__messages">
+        <p class="conversation__date"><time>19 июня</time></p>
+        <ul class="conversation__list">
+            {{#each messages}}
+                <li class="conversation__item{{#if is_own}} conversation__item_own{{/if}}">
+                    {{{Message message=this}}}
+                </li>
+            {{/each}}
+        </ul>
+    </div>
+
+    {{{MessageForm}}}
+</section>

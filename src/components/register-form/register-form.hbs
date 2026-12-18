@@ -1,0 +1,15 @@
+<form class="auth-layout__form" novalidate>
+    <div class="auth-layout__fields">
+        {{{FormField label="Почта" name="email" type="email" required=true}}}
+        {{{FormField label="Логин" name="login" required=true}}}
+        {{{FormField label="Имя" name="first_name" required=true}}}
+        {{{FormField label="Фамилия" name="second_name" required=true}}}
+        {{{FormField label="Телефон" name="phone" type="tel" required=true}}}
+        {{{FormField label="Пароль" name="password" type="password" required=true}}}
+        {{{FormField label="Пароль (ещё раз)" name="password_repeat" type="password" required=true}}}
+    </div>
+    <div class="auth-layout__actions">
+        {{{Button text="Зарегистрироваться" type="submit"}}}
+        {{> link href="/" text="Войти"}}
+    </div>
+</form>
